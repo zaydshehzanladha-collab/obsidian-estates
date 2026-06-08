@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 25% 97%;
+    --foreground: 30 5% 7%;
+    --card: 36 20% 95%;
+    --card-foreground: 30 5% 7%;
+    --popover: 36 25% 97%;
+    --popover-foreground: 30 5% 7%;
+    --primary: 30 5% 7%;
+    --primary-foreground: 36 25% 97%;
+    --secondary: 33 15% 91%;
+    --secondary-foreground: 30 5% 7%;
+    --muted: 33 15% 91%;
+    --muted-foreground: 30 8% 47%;
+    --accent: 34 38% 56%;
+    --accent-foreground: 30 5% 7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 36 25% 97%;
+    --border: 35 18% 88%;
+    --input: 35 18% 88%;
+    --ring: 34 38% 56%;
+    --radius: 0rem;
+
+    --obsidian: #111110;
+    --cream: #F9F6F2;
+    --gold: #B89A6A;
+    --stone: #7A7670;
+    --border-subtle: #E8E3DC;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-raleway), system-ui, sans-serif;
+    background-color: #F9F6F2;
+    color: #111110;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Typography utilities */
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-cormorant), "Georgia", serif;
+  }
+  .font-sans {
+    font-family: var(--font-raleway), system-ui, sans-serif;
+  }
+}
+
+/* Grain texture — premium paper feel */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* Custom cursor — fine pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* Loader */
+.loader {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #E8E3DC;
+  border-top-color: #B89A6A;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+/* Selection */
+::selection {
+  background: #B89A6A;
+  color: #F9F6F2;
+}
